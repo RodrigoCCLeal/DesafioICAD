@@ -1,11 +1,10 @@
-extends Node
+@tool
+extends EditorScript
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _run()->void:
+	var r:= DialogueLoader.carregar("res://dialogo/data/teste_personalidade.json")
+	if r["erros"].is_empty():
+		print("Nós carregados: ", r["dados"]["nos"].size())
+	else:
+		for e in r["erros"]:
+			print("Erro: ", e)

@@ -1,11 +1,18 @@
-extends Node
+class_name DialogueLoader
+extends RefCounted
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+static func carregar(caminho: String) -> Dictionary:
+	var erros: Array[String] = []
+	
+	var arquivo := FileAccess.open(caminho, FileAccess.READ)
+	if arquivo == null:
+		erros.append("Não foi possivel abrir arquivo" + caminho)
+		return {"dados":{}, "erros":erros}
+	
+	var texto := arquivo.get_as_text()
+	var json := JSON.new()
+	if json.parse(texto)!=OK:
+		erros.append("JSON invalido na linha %d: %s" %[json.get_error_line(),json.get_error_message()])
+		return {"dados":{}, "erros":erros}
+	
+	return{"dados":json.data, "erros":erros}
