@@ -51,4 +51,19 @@ static func _validar(dados) -> Array[String]:
 		for campo in CAMPOS_OBRIGATORIOS[no["tipo"]]:
 			if not no.has(campo):
 				erros.append("Falta o campo %s no nó %s" %[campo, id_no])
+		if no.has("personagem"):
+			if not dados["personagens"].has(no["personagem"]):
+				erros.append("Personagem nao encontrado no nó %s" %id_no)
+		if no.has("proximo"):
+			_checar_destino(nos, no["proximo"], id_no, erros)
+		if no.has("opcoes"):
+			if no["opcoes"]==[]:
+				erros.append("Lista de opcoes vazia em %s" %id_no)
+			for opcao in no["opcoes"]:
+				_checar_destino(nos, opcao["proximo"], id_no, erros)
 	return erros
+	
+static func _checar_destino(nos: Dictionary, destino, contexto:String, erros:Array[String])->void:
+	if not destino in nos:
+		erros.append("Nó %s nao aponta para ninguem, destino invalido" %contexto)
+	pass
