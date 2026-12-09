@@ -5,8 +5,9 @@ Estrutura geral do JSON
 
 Tipos de nós:
 	fala, (personagem, texto, proximo)
-	pergunta, (personagem, texto, opcoes)
-	resultado (personagem, textos_por_classe)
+	perguntaExtenso, (personagem, texto, variavel, proximo)
+	perguntaOpcoes, (personagem, texto, opcoes)
+	resultado (personagem, textos_por_classe, proximo)
 	fim ()
 
 Cada pergunta tem:
@@ -17,3 +18,5 @@ Cada pergunta tem:
 IDs sempre como nomes legiveis, nunca numeros magicos
 Texto pode usar {player_name} para substituir pelo nome do jogador
 Para esse desafio vou usar só o nome do jogador como valor especial
+Vence a classe empatada dependente da ultima pergunta
+Se ainda houver empate, vence a classe que ganhou pontos em q2_cont

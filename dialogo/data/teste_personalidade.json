@@ -1,0 +1,93 @@
+{
+	"personagens": {
+		"entrevistador_a": {"nome": "Mulher Idosa", "cor": "#4842f5"},
+		"entrevistador_b": {"nome": "Figura de Armadura", "cor": "#b54d0d"},
+		"entrevistador_c": {"nome": "Baixinho Barbudo", "cor": "#1e5914"}
+	},
+	"inicio": "intro_fala",
+	"nos": {
+		"intro_fala": {
+			"tipo": "perguntaExtenso",
+			"personagem": "entrevistador_c",
+			"texto": "Finalmente acordado! Diga-nos, qual seu nome?",
+			"variavel": "player_name",
+			"proximo": "nome_escolhido"
+		},
+		"nome_escolhido": {
+			"tipo": "fala",
+			"personagem": "entrevistador_b",
+			"texto": "Nome incomum. {player_name}, responda para nós algumas perguntas.",
+			"proximo": "q1_pergunta"
+		},
+		"q1_pergunta": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_a",
+			"texto": "Você preferiria viver o resto da sua vida numa fazenda ou na cidade grande?",
+			"opcoes": [
+				{"texto":"Cidade Grande", "pontos":{"runomante":2, "omnibelico":1}, "proximo":"q1_cidade"},
+				{"texto":"Fazenda", "pontos": {"biobruxo":2, "omnibelico":1}, "proximo":"q1_campo"}
+			]
+		},
+		"q1_cidade": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_a",
+			"texto": "Perfeito. Mas, por quê?",
+			"opcoes": [
+				{"texto":"Posso conhecer muitas pessoas", "pontos": {"runomante":1, "biobruxo":1}, "proximo":"q2_pergunta"},
+				{"texto":"Estar cercado de tecnologia", "pontos": {"runomante":1}, "proximo":"q2_pergunta"},
+				{"texto":"Posso encontrar oponentes fortes", "pontos": {"omnibelico":2}, "proximo":"q2_pergunta"}
+			]
+		},
+		"q1_campo": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_c",
+			"texto": "HAHA, EXATAMENTE MEU JOVEM... mas, por quê?",
+			"opcoes": [
+				{"texto":"Cuidar de animais!", "pontos": {"biobruxo":2}, "proximo":"q2_pergunta"},
+				{"texto":"Poder estudar em paz", "pontos": {"runomante":1}, "proximo":"q2_pergunta"},
+				{"texto":"Ficar isolado praticando", "pontos": {"omnibelico":1}, "proximo":"q2_pergunta"}
+			]
+		},
+		"q2_pergunta": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_b",
+			"texto": "Entendo... E de que forma você prefere lutar?",
+			"opcoes": [
+				{"texto":"Gosto de olhar meu oponente nos olhos", "pontos":{"biobruxo":1, "omnibelico":2}, "proximo":"q2_cont"},
+				{"texto":"Tanto faz, desde que acabe rápido", "pontos": {"runomante":2}, "proximo":"q2_cont"},
+				{"texto":"Fujo sem pensar duas vezes", "pontos": {"runomante":1, "biobruxo":1}, "proximo":"q2_cont"}
+			]
+		},
+		"q2_cont": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_c",
+			"texto": "E se um amigo estiver com você?",
+			"opcoes": [
+				{"texto":"Eu confio nos meus companheiros", "pontos":{"omnibelico":2}, "proximo":"q3_pergunta"},
+				{"texto":"É bom ele conseguir me acompanhar", "pontos": {"runomante":2}, "proximo":"q3_pergunta"},
+				{"texto":"Faço de tudo para protegê-lo", "pontos": {"biobruxo":2}, "proximo":"q3_pergunta"}
+			]
+		},
+		"q3_pergunta": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_b",
+			"texto": "Pergunta final, se magia existisse...?",
+			"opcoes": [
+				{"texto":"A vida já é mágica!", "pontos":{"biobruxo":3}, "proximo":"resultado_final"},
+				{"texto":"Seria uma ótima ferramenta", "pontos": {"omnibelico":3}, "proximo":"resultado_final"},
+				{"texto":"Se existisse, seria uma ciência", "pontos": {"runomante":3}, "proximo":"resultado_final"}
+			]
+		},
+		"resultado_final": {
+			"tipo": "resultado",
+			"personagem": "entrevistador_a",
+			"textos_por_classe": {
+				"runomante":"{player_name}, você será um Runomante.",
+				"omnibelico":"{player_name}, você será um Omni-Belico.",
+				"biobruxo":"{player_name}, você será um Biobruxo."
+					},
+			"proximo":"fim"
+		},
+		"fim":{"tipo":"fim"}
+	}
+}
