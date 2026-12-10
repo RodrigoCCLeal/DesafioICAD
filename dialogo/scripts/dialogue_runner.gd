@@ -3,13 +3,20 @@ extends RefCounted
 
 signal fala_exibida(nome: String, cor:Color, texto: String)
 signal nome_solicitado(nome:String, cor:Color, texto:String)
+signal opcoes_exibidas(nome: String, cor: Color, texto: String, opcoes: Array[String])
 signal dialogo_encerrado
 
 var variaveis := {}
+var pontos := {}
 var historico: Array[Dictionary]= []
+var classe_final := ""
 var _dialogo: Dialogo
 var _indice := {}
 var _no_atual: DialogoNode
+var _opcoes_visiveis: Array[DialogoOpcao] = []
+var _escolhas := {} 
+var _ultima_pergunta := ""
+var _chaves_definidas: Array[String] = []
 
 func iniciar(dialogo: Dialogo)->void:
 	_dialogo = dialogo

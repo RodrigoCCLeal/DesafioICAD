@@ -297,3 +297,4 @@ personagens = Dictionary[String, ExtResource("3_83ugx")]({
 inicio = "intro_fala"
 reinicio = "intro_fala"
 nos = Array[ExtResource("1_jhlvh")]([SubResource("Resource_jhlvh"), SubResource("Resource_8imyw"), SubResource("Resource_6uspr"), SubResource("Resource_vcwgf"), SubResource("Resource_727l1"), SubResource("Resource_mkcma"), SubResource("Resource_tomow"), SubResource("Resource_p1bd5"), SubResource("Resource_mgtye"), SubResource("Resource_n21br"), SubResource("Resource_aceaw")])
+desempate = Array[String](["q2_cont"])
