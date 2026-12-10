@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cihaff6goml47" path="res://dialogo/recursos/node_dialogo.gd" id="1_jhlvh"]
 [ext_resource type="Script" uid="uid://hcalqo4xet4i" path="res://dialogo/recursos/dialogo_opcao.gd" id="2_8imyw"]
+[ext_resource type="Script" uid="uid://c777nb3g53lmy" path="res://dialogo/recursos/dialogo_resultado.gd" id="3_8imyw"]
 [ext_resource type="Script" uid="uid://bq2fum4wc4xjy" path="res://dialogo/recursos/personagem.gd" id="3_83ugx"]
 [ext_resource type="Script" uid="uid://kbll1u8dqi8l" path="res://dialogo/recursos/dialogo.gd" id="4_f6suu"]
 
-[sub_resource type="Resource" id="Resource_jhlvh"]
+[sub_resource type="Resource" id="Resource_83ugx"]
 script = ExtResource("1_jhlvh")
 id = "intro_fala"
 tipo = 1
@@ -14,14 +15,14 @@ texto = "Finalmente acordado! Diga-nos, qual seu nome?"
 variavel = "player_name"
 proximo = "nome_escolhido"
 
-[sub_resource type="Resource" id="Resource_8imyw"]
+[sub_resource type="Resource" id="Resource_f6suu"]
 script = ExtResource("1_jhlvh")
 id = "nome_escolhido"
 personagem = "entrevistador_b"
 texto = "Nome incomum. {player_name}, responda para nós algumas perguntas."
 proximo = "q1_pergunta"
 
-[sub_resource type="Resource" id="Resource_83ugx"]
+[sub_resource type="Resource" id="Resource_6uspr"]
 script = ExtResource("2_8imyw")
 texto = "Cidade Grande"
 pontos = Dictionary[String, int]({
@@ -30,7 +31,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q1_cidade"
 
-[sub_resource type="Resource" id="Resource_f6suu"]
+[sub_resource type="Resource" id="Resource_bvrbo"]
 script = ExtResource("2_8imyw")
 texto = "Fazenda"
 pontos = Dictionary[String, int]({
@@ -42,15 +43,15 @@ define = Dictionary[String, String]({
 "origem": "campo"
 })
 
-[sub_resource type="Resource" id="Resource_6uspr"]
+[sub_resource type="Resource" id="Resource_q3l0w"]
 script = ExtResource("1_jhlvh")
 id = "q1_pergunta"
 tipo = 2
 personagem = "entrevistador_a"
 texto = "Você preferiria viver o resto da sua vida numa fazenda ou na cidade grande?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_83ugx"), SubResource("Resource_f6suu")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_6uspr"), SubResource("Resource_bvrbo")])
 
-[sub_resource type="Resource" id="Resource_bvrbo"]
+[sub_resource type="Resource" id="Resource_nij4e"]
 script = ExtResource("2_8imyw")
 texto = "Posso conhecer muitas pessoas"
 pontos = Dictionary[String, int]({
@@ -59,7 +60,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_pergunta"
 
-[sub_resource type="Resource" id="Resource_q3l0w"]
+[sub_resource type="Resource" id="Resource_vcwgf"]
 script = ExtResource("2_8imyw")
 texto = "Estar cercado de tecnologia"
 pontos = Dictionary[String, int]({
@@ -67,7 +68,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_pergunta"
 
-[sub_resource type="Resource" id="Resource_nij4e"]
+[sub_resource type="Resource" id="Resource_vbvce"]
 script = ExtResource("2_8imyw")
 texto = "Posso encontrar oponentes fortes"
 pontos = Dictionary[String, int]({
@@ -75,15 +76,15 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_pergunta"
 
-[sub_resource type="Resource" id="Resource_vcwgf"]
+[sub_resource type="Resource" id="Resource_4or08"]
 script = ExtResource("1_jhlvh")
 id = "q1_cidade"
 tipo = 2
 personagem = "entrevistador_a"
 texto = "Perfeito. Mas, por quê?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_bvrbo"), SubResource("Resource_q3l0w"), SubResource("Resource_nij4e")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_nij4e"), SubResource("Resource_vcwgf"), SubResource("Resource_vbvce")])
 
-[sub_resource type="Resource" id="Resource_vbvce"]
+[sub_resource type="Resource" id="Resource_hj7o0"]
 script = ExtResource("2_8imyw")
 texto = "Cuidar de animais!"
 pontos = Dictionary[String, int]({
@@ -91,7 +92,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_pergunta"
 
-[sub_resource type="Resource" id="Resource_4or08"]
+[sub_resource type="Resource" id="Resource_727l1"]
 script = ExtResource("2_8imyw")
 texto = "Poder estudar em paz"
 pontos = Dictionary[String, int]({
@@ -99,7 +100,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_pergunta"
 
-[sub_resource type="Resource" id="Resource_hj7o0"]
+[sub_resource type="Resource" id="Resource_sy12g"]
 script = ExtResource("2_8imyw")
 texto = "Ficar isolado praticando"
 pontos = Dictionary[String, int]({
@@ -107,15 +108,15 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_pergunta"
 
-[sub_resource type="Resource" id="Resource_727l1"]
+[sub_resource type="Resource" id="Resource_41lew"]
 script = ExtResource("1_jhlvh")
 id = "q1_campo"
 tipo = 2
 personagem = "entrevistador_c"
 texto = "HAHA, EXATAMENTE MEU JOVEM... mas, por quê?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_vbvce"), SubResource("Resource_4or08"), SubResource("Resource_hj7o0")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_hj7o0"), SubResource("Resource_727l1"), SubResource("Resource_sy12g")])
 
-[sub_resource type="Resource" id="Resource_sy12g"]
+[sub_resource type="Resource" id="Resource_1egll"]
 script = ExtResource("2_8imyw")
 texto = "Gosto de olhar meu oponente nos olhos"
 pontos = Dictionary[String, int]({
@@ -124,7 +125,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_cont"
 
-[sub_resource type="Resource" id="Resource_41lew"]
+[sub_resource type="Resource" id="Resource_mkcma"]
 script = ExtResource("2_8imyw")
 texto = "Tanto faz, desde que acabe rápido"
 pontos = Dictionary[String, int]({
@@ -132,7 +133,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_cont"
 
-[sub_resource type="Resource" id="Resource_1egll"]
+[sub_resource type="Resource" id="Resource_g41sc"]
 script = ExtResource("2_8imyw")
 texto = "Fujo sem pensar duas vezes"
 pontos = Dictionary[String, int]({
@@ -141,15 +142,15 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q2_cont"
 
-[sub_resource type="Resource" id="Resource_mkcma"]
+[sub_resource type="Resource" id="Resource_u414i"]
 script = ExtResource("1_jhlvh")
 id = "q2_pergunta"
 tipo = 2
 personagem = "entrevistador_b"
 texto = "Entendo... E de que forma você prefere lutar?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_sy12g"), SubResource("Resource_41lew"), SubResource("Resource_1egll")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_1egll"), SubResource("Resource_mkcma"), SubResource("Resource_g41sc")])
 
-[sub_resource type="Resource" id="Resource_g41sc"]
+[sub_resource type="Resource" id="Resource_km5y3"]
 script = ExtResource("2_8imyw")
 texto = "Eu confio nos meus companheiros"
 pontos = Dictionary[String, int]({
@@ -157,7 +158,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q3_pergunta"
 
-[sub_resource type="Resource" id="Resource_u414i"]
+[sub_resource type="Resource" id="Resource_3mb4c"]
 script = ExtResource("2_8imyw")
 texto = "É bom ele conseguir me acompanhar"
 pontos = Dictionary[String, int]({
@@ -165,7 +166,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q3_pergunta"
 
-[sub_resource type="Resource" id="Resource_km5y3"]
+[sub_resource type="Resource" id="Resource_tomow"]
 script = ExtResource("2_8imyw")
 texto = "Faço de tudo para protegê-lo"
 pontos = Dictionary[String, int]({
@@ -173,7 +174,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "q3_pergunta"
 
-[sub_resource type="Resource" id="Resource_3mb4c"]
+[sub_resource type="Resource" id="Resource_yt0d4"]
 script = ExtResource("2_8imyw")
 texto = "Depende, é um bichinho?"
 pontos = Dictionary[String, int]({
@@ -183,15 +184,15 @@ proximo = "q3_pergunta"
 condicao_variavel = "origem"
 condicao_valor = "campo"
 
-[sub_resource type="Resource" id="Resource_tomow"]
+[sub_resource type="Resource" id="Resource_si5k8"]
 script = ExtResource("1_jhlvh")
 id = "q2_cont"
 tipo = 2
 personagem = "entrevistador_c"
 texto = "E se um amigo estiver com você?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_g41sc"), SubResource("Resource_u414i"), SubResource("Resource_km5y3"), SubResource("Resource_3mb4c")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_km5y3"), SubResource("Resource_3mb4c"), SubResource("Resource_tomow"), SubResource("Resource_yt0d4")])
 
-[sub_resource type="Resource" id="Resource_yt0d4"]
+[sub_resource type="Resource" id="Resource_20k2u"]
 script = ExtResource("2_8imyw")
 texto = "A vida já é mágica!"
 pontos = Dictionary[String, int]({
@@ -199,7 +200,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "resultado_final"
 
-[sub_resource type="Resource" id="Resource_si5k8"]
+[sub_resource type="Resource" id="Resource_p1bd5"]
 script = ExtResource("2_8imyw")
 texto = "Seria uma ótima ferramenta"
 pontos = Dictionary[String, int]({
@@ -207,7 +208,7 @@ pontos = Dictionary[String, int]({
 })
 proximo = "resultado_final"
 
-[sub_resource type="Resource" id="Resource_20k2u"]
+[sub_resource type="Resource" id="Resource_mgtye"]
 script = ExtResource("2_8imyw")
 texto = "Se existisse, seria uma ciência"
 pontos = Dictionary[String, int]({
@@ -215,74 +216,194 @@ pontos = Dictionary[String, int]({
 })
 proximo = "resultado_final"
 
-[sub_resource type="Resource" id="Resource_p1bd5"]
+[sub_resource type="Resource" id="Resource_5fccw"]
 script = ExtResource("1_jhlvh")
 id = "q3_pergunta"
 tipo = 2
 personagem = "entrevistador_b"
 texto = "Pergunta final, se magia existisse...?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_yt0d4"), SubResource("Resource_si5k8"), SubResource("Resource_20k2u")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_20k2u"), SubResource("Resource_p1bd5"), SubResource("Resource_mgtye")])
 
-[sub_resource type="Resource" id="Resource_mgtye"]
+[sub_resource type="Resource" id="Resource_kobhy"]
+script = ExtResource("3_8imyw")
+texto = "{player_name}, você será um Runomante."
+proximo = "final_runomante_1"
+
+[sub_resource type="Resource" id="Resource_728q7"]
+script = ExtResource("3_8imyw")
+texto = "{player_name}, você será um Omni-Belico."
+proximo = "final_omnibelico_1"
+
+[sub_resource type="Resource" id="Resource_01q6i"]
+script = ExtResource("3_8imyw")
+texto = "{player_name}, você será um Biobruxo."
+proximo = "final_biobruxo_1"
+
+[sub_resource type="Resource" id="Resource_n21br"]
 script = ExtResource("1_jhlvh")
 id = "resultado_final"
 tipo = 3
 personagem = "entrevistador_a"
-proximo = "reiniciar"
-textos_por_classe = Dictionary[String, String]({
-"biobruxo": "{player_name}, você será um Biobruxo.",
-"omnibelico": "{player_name}, você será um Omni-Belico.",
-"runomante": "{player_name}, você será um Runomante."
+resultados = Dictionary[String, ExtResource("3_8imyw")]({
+"biobruxo": SubResource("Resource_01q6i"),
+"omnibelico": SubResource("Resource_728q7"),
+"runomante": SubResource("Resource_kobhy")
 })
 
-[sub_resource type="Resource" id="Resource_5fccw"]
+[sub_resource type="Resource" id="Resource_aceaw"]
+script = ExtResource("1_jhlvh")
+id = "final_runomante_1"
+personagem = "entrevistador_a"
+texto = "Seja bem vindo a este mundo cheio de mistério e aprendizado, jovem. Serei sua guia daqui em diante"
+proximo = "final_runomante_2"
+
+[sub_resource type="Resource" id="Resource_ue24h"]
+script = ExtResource("1_jhlvh")
+id = "final_runomante_2"
+personagem = "entrevistador_a"
+texto = "Como Runomante, você usará uma combinação de Runas para conjurar magias poderosas e controlar construtos"
+proximo = "reiniciar_runomante"
+
+[sub_resource type="Resource" id="Resource_ou4yw"]
+script = ExtResource("1_jhlvh")
+id = "final_omnibelico_1"
+personagem = "entrevistador_b"
+texto = "Você está sob minha tutela. Serei seu professor daqui para frente"
+proximo = "final_omnibelico_2"
+
+[sub_resource type="Resource" id="Resource_pxmjn"]
+script = ExtResource("1_jhlvh")
+id = "final_omnibelico_2"
+personagem = "entrevistador_b"
+texto = "Como Omni-Belico, você será treinado para usar e criar todo tipo de armamento"
+proximo = "reiniciar_omnibelico"
+
+[sub_resource type="Resource" id="Resource_ixr4j"]
+script = ExtResource("1_jhlvh")
+id = "final_biobruxo_1"
+personagem = "entrevistador_c"
+texto = "BAHAHA CRIANÇA! SEJA BEM VINDO AO REBANHO!"
+proximo = "final_biobruxo_2"
+
+[sub_resource type="Resource" id="Resource_7761g"]
+script = ExtResource("1_jhlvh")
+id = "final_biobruxo_2"
+personagem = "entrevistador_c"
+texto = "Como Biobruxo, a sua função é preservar a vida e se aproveitar de toda a força incrível que ela tem!"
+proximo = "reiniciar_biobruxo"
+
+[sub_resource type="Resource" id="Resource_vwy0b"]
 script = ExtResource("2_8imyw")
 texto = "Sim!"
 proximo = "fim"
 
-[sub_resource type="Resource" id="Resource_kobhy"]
+[sub_resource type="Resource" id="Resource_ghqve"]
 script = ExtResource("2_8imyw")
 texto = "Não, quero recomeçar"
 proximo = "q1_pergunta"
 reiniciar = true
 
-[sub_resource type="Resource" id="Resource_728q7"]
+[sub_resource type="Resource" id="Resource_1dvh4"]
 script = ExtResource("2_8imyw")
 texto = "Não, quero recomeçar e trocar meu nome"
 proximo = "intro_fala"
 reiniciar = true
 
-[sub_resource type="Resource" id="Resource_01q6i"]
+[sub_resource type="Resource" id="Resource_3ub6o"]
 script = ExtResource("2_8imyw")
-texto = "Essa opção só aparece se você tiver um nome bem específico..."
+texto = "I C A D, eu só apareço se esse for seu nome"
 proximo = "fim"
 condicao_variavel = "player_name"
 condicao_valor = "ICAD"
 
-[sub_resource type="Resource" id="Resource_n21br"]
+[sub_resource type="Resource" id="Resource_eis1v"]
 script = ExtResource("1_jhlvh")
-id = "reiniciar"
+id = "reiniciar_runomante"
 tipo = 2
 personagem = "entrevistador_a"
 texto = "Está contente com esse resultado, {player_name}?"
-opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_5fccw"), SubResource("Resource_kobhy"), SubResource("Resource_728q7"), SubResource("Resource_01q6i")])
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_vwy0b"), SubResource("Resource_ghqve"), SubResource("Resource_1dvh4"), SubResource("Resource_3ub6o")])
 
-[sub_resource type="Resource" id="Resource_aceaw"]
+[sub_resource type="Resource" id="Resource_rl4q1"]
+script = ExtResource("2_8imyw")
+texto = "Sim!"
+proximo = "fim"
+
+[sub_resource type="Resource" id="Resource_faik2"]
+script = ExtResource("2_8imyw")
+texto = "Não, quero recomeçar"
+proximo = "q1_pergunta"
+reiniciar = true
+
+[sub_resource type="Resource" id="Resource_p4u0b"]
+script = ExtResource("2_8imyw")
+texto = "Não, quero recomeçar e trocar meu nome"
+proximo = "intro_fala"
+reiniciar = true
+
+[sub_resource type="Resource" id="Resource_ax12i"]
+script = ExtResource("2_8imyw")
+texto = "I C A D, eu só apareço se esse for seu nome"
+proximo = "fim"
+condicao_variavel = "player_name"
+condicao_valor = "ICAD"
+
+[sub_resource type="Resource" id="Resource_2mkje"]
+script = ExtResource("1_jhlvh")
+id = "reiniciar_omnibelico"
+tipo = 2
+personagem = "entrevistador_b"
+texto = "Está contente com esse resultado, {player_name}?"
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_rl4q1"), SubResource("Resource_faik2"), SubResource("Resource_p4u0b"), SubResource("Resource_ax12i")])
+
+[sub_resource type="Resource" id="Resource_0mtdy"]
+script = ExtResource("2_8imyw")
+texto = "Sim!"
+proximo = "fim"
+
+[sub_resource type="Resource" id="Resource_1or2w"]
+script = ExtResource("2_8imyw")
+texto = "Não, quero recomeçar"
+proximo = "q1_pergunta"
+reiniciar = true
+
+[sub_resource type="Resource" id="Resource_4i6nm"]
+script = ExtResource("2_8imyw")
+texto = "Não, quero recomeçar e trocar meu nome"
+proximo = "intro_fala"
+reiniciar = true
+
+[sub_resource type="Resource" id="Resource_ou2h7"]
+script = ExtResource("2_8imyw")
+texto = "I C A D, eu só apareço se esse for seu nome"
+proximo = "fim"
+condicao_variavel = "player_name"
+condicao_valor = "ICAD"
+
+[sub_resource type="Resource" id="Resource_4k8mt"]
+script = ExtResource("1_jhlvh")
+id = "reiniciar_biobruxo"
+tipo = 2
+personagem = "entrevistador_c"
+texto = "Está contente com esse resultado, {player_name}?"
+opcoes = Array[ExtResource("2_8imyw")]([SubResource("Resource_0mtdy"), SubResource("Resource_1or2w"), SubResource("Resource_4i6nm"), SubResource("Resource_ou2h7")])
+
+[sub_resource type="Resource" id="Resource_ujy8e"]
 script = ExtResource("1_jhlvh")
 id = "fim"
 tipo = 4
 
-[sub_resource type="Resource" id="Resource_ue24h"]
+[sub_resource type="Resource" id="Resource_uubrk"]
 script = ExtResource("3_83ugx")
 nome = "Mulher Idosa"
 cor = Color(0.28235295, 0.25882354, 0.9607843, 1)
 
-[sub_resource type="Resource" id="Resource_ou4yw"]
+[sub_resource type="Resource" id="Resource_617i8"]
 script = ExtResource("3_83ugx")
 nome = "Figura de Armadura"
 cor = Color(0.70980394, 0.3019608, 0.050980393, 1)
 
-[sub_resource type="Resource" id="Resource_pxmjn"]
+[sub_resource type="Resource" id="Resource_gyyuw"]
 script = ExtResource("3_83ugx")
 nome = "Baixinho Barbudo"
 cor = Color(0.11764706, 0.34901962, 0.078431375, 1)
@@ -290,11 +411,11 @@ cor = Color(0.11764706, 0.34901962, 0.078431375, 1)
 [resource]
 script = ExtResource("4_f6suu")
 personagens = Dictionary[String, ExtResource("3_83ugx")]({
-"entrevistador_a": SubResource("Resource_ue24h"),
-"entrevistador_b": SubResource("Resource_ou4yw"),
-"entrevistador_c": SubResource("Resource_pxmjn")
+"entrevistador_a": SubResource("Resource_uubrk"),
+"entrevistador_b": SubResource("Resource_617i8"),
+"entrevistador_c": SubResource("Resource_gyyuw")
 })
 inicio = "intro_fala"
 reinicio = "intro_fala"
-nos = Array[ExtResource("1_jhlvh")]([SubResource("Resource_jhlvh"), SubResource("Resource_8imyw"), SubResource("Resource_6uspr"), SubResource("Resource_vcwgf"), SubResource("Resource_727l1"), SubResource("Resource_mkcma"), SubResource("Resource_tomow"), SubResource("Resource_p1bd5"), SubResource("Resource_mgtye"), SubResource("Resource_n21br"), SubResource("Resource_aceaw")])
+nos = Array[ExtResource("1_jhlvh")]([SubResource("Resource_83ugx"), SubResource("Resource_f6suu"), SubResource("Resource_q3l0w"), SubResource("Resource_4or08"), SubResource("Resource_41lew"), SubResource("Resource_u414i"), SubResource("Resource_si5k8"), SubResource("Resource_5fccw"), SubResource("Resource_n21br"), SubResource("Resource_aceaw"), SubResource("Resource_ue24h"), SubResource("Resource_ou4yw"), SubResource("Resource_pxmjn"), SubResource("Resource_ixr4j"), SubResource("Resource_7761g"), SubResource("Resource_eis1v"), SubResource("Resource_2mkje"), SubResource("Resource_4k8mt"), SubResource("Resource_ujy8e")])
 desempate = Array[String](["q2_cont"])

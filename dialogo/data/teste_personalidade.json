@@ -90,7 +90,43 @@
 				"biobruxo":   {"texto": "{player_name}, você será um Biobruxo.",   "proximo": "final_biobruxo_1"}
 			}
 		},
-		"reiniciar": {
+		"final_runomante_1": {
+			"tipo":"fala",
+			"personagem": "entrevistador_a",
+			"texto": "Seja bem vindo a este mundo cheio de mistério e aprendizado, jovem. Serei sua guia daqui em diante",
+			"proximo": "final_runomante_2"
+		},
+		"final_runomante_2": {
+			"tipo":"fala",
+			"personagem": "entrevistador_a",
+			"texto": "Como Runomante, você usará uma combinação de Runas para conjurar magias poderosas e controlar construtos",
+			"proximo": "reiniciar_runomante"
+		},
+		"final_omnibelico_1": {
+			"tipo":"fala",
+			"personagem": "entrevistador_b",
+			"texto": "Você está sob minha tutela. Serei seu professor daqui para frente",
+			"proximo": "final_omnibelico_2"
+		},
+		"final_omnibelico_2": {
+			"tipo":"fala",
+			"personagem": "entrevistador_b",
+			"texto": "Como Omni-Belico, você será treinado para usar e criar todo tipo de armamento",
+			"proximo": "reiniciar_omnibelico"
+		},
+		"final_biobruxo_1": {
+			"tipo":"fala",
+			"personagem": "entrevistador_c",
+			"texto": "BAHAHA CRIANÇA! SEJA BEM VINDO AO REBANHO!",
+			"proximo": "final_biobruxo_2"
+		},
+		"final_biobruxo_2": {
+			"tipo":"fala",
+			"personagem": "entrevistador_c",
+			"texto": "Como Biobruxo, a sua função é preservar a vida e se aproveitar de toda a força incrível que ela tem!",
+			"proximo": "reiniciar_biobruxo"
+		},
+		"reiniciar_runomante": {
 			"tipo": "perguntaOpcoes",
 			"personagem": "entrevistador_a",
 			"texto": "Está contente com esse resultado, {player_name}?",
@@ -98,7 +134,29 @@
 				{"texto":"Sim!", "pontos":{}, "proximo":"fim"},
 				{"texto":"Não, quero recomeçar", "pontos": {}, "proximo":"q1_pergunta", "reiniciar":true},
 				{"texto":"Não, quero recomeçar e trocar meu nome", "pontos": {}, "proximo":"intro_fala", "reiniciar":true},
-				{"condicao":{"variavel":"player_name","valor":"ICAD"}, "texto":"Essa opção só aparece se você tiver um nome bem específico...", "pontos":{},"proximo":"fim"}
+				{"condicao":{"variavel":"player_name","valor":"ICAD"}, "texto":"I C A D, eu só apareço se esse for seu nome", "pontos":{},"proximo":"fim"}
+			]
+		},
+		"reiniciar_omnibelico": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_b",
+			"texto": "Está contente com esse resultado, {player_name}?",
+			"opcoes": [
+				{"texto":"Sim!", "pontos":{}, "proximo":"fim"},
+				{"texto":"Não, quero recomeçar", "pontos": {}, "proximo":"q1_pergunta", "reiniciar":true},
+				{"texto":"Não, quero recomeçar e trocar meu nome", "pontos": {}, "proximo":"intro_fala", "reiniciar":true},
+				{"condicao":{"variavel":"player_name","valor":"ICAD"}, "texto":"I C A D, eu só apareço se esse for seu nome", "pontos":{},"proximo":"fim"}
+			]
+		},
+		"reiniciar_biobruxo": {
+			"tipo": "perguntaOpcoes",
+			"personagem": "entrevistador_c",
+			"texto": "Está contente com esse resultado, {player_name}?",
+			"opcoes": [
+				{"texto":"Sim!", "pontos":{}, "proximo":"fim"},
+				{"texto":"Não, quero recomeçar", "pontos": {}, "proximo":"q1_pergunta", "reiniciar":true},
+				{"texto":"Não, quero recomeçar e trocar meu nome", "pontos": {}, "proximo":"intro_fala", "reiniciar":true},
+				{"condicao":{"variavel":"player_name","valor":"ICAD"}, "texto":"I C A D, eu só apareço se esse for seu nome", "pontos":{},"proximo":"fim"}
 			]
 		},
 		"fim":{"tipo":"fim"}
