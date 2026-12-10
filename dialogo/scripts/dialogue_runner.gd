@@ -28,7 +28,13 @@ func iniciar(dialogo: Dialogo) -> void:
 	_ir_para(dialogo.inicio)
 
 func avancar() -> void:
-	_ir_para(_no_atual.proximo)
+	_ir_para(_proximo_do_no())
+
+# Em nós de resultado, o destino depende da classe vencedora
+func _proximo_do_no() -> String:
+	if _no_atual.tipo == DialogoNode.Tipo.RESULTADO and _no_atual.resultados.has(classe_final):
+		return _no_atual.resultados[classe_final].proximo
+	return _no_atual.proximo
 
 func responder_texto(valor: String) -> void:
 	variaveis[_no_atual.variavel] = valor
@@ -69,8 +75,6 @@ func _ir_para(id_no: String)-> void:
 			var texto := _substituir(_no_atual.texto)
 			_registrar(p.nome, p.cor, texto)
 			nome_solicitado.emit(p.nome, p.cor, texto)
-		DialogoNode.Tipo.FIM:
-			dialogo_encerrado.emit()
 		DialogoNode.Tipo.PERGUNTA_OPCOES:
 			var p := _personagem(_no_atual)
 			var texto := _substituir(_no_atual.texto)
@@ -88,7 +92,9 @@ func _ir_para(id_no: String)-> void:
 		DialogoNode.Tipo.RESULTADO:
 			var p := _personagem(_no_atual)
 			classe_final = _vencedora()
-			var modelo: String = _no_atual.textos_por_classe.get(classe_final, "(sem texto para %s)" % classe_final)
+			var modelo := "(sem texto para %s)" % classe_final
+			if _no_atual.resultados.has(classe_final):
+				modelo = _no_atual.resultados[classe_final].texto
 			var texto := _substituir(modelo)
 			_registrar(p.nome, p.cor, texto)
 			fala_exibida.emit(p.nome, p.cor, texto)

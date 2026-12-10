@@ -61,9 +61,12 @@ func _converter_no(id_no: String, d: Dictionary)->DialogoNode:
 	no.proximo = d.get("proximo", "")
 	for opcao in d.get("opcoes", []):
 		no.opcoes.append(_converter_opcao(opcao))
-	var textos: Dictionary = d.get("textos_por_classe", {})
-	for classe in textos:
-		no.textos_por_classe[classe] = textos[classe]
+	var resultados: Dictionary = d.get("resultados", {})
+	for classe in resultados:
+		var r := DialogoResultado.new()
+		r.texto = resultados[classe]["texto"]
+		r.proximo = resultados[classe]["proximo"]
+		no.resultados[classe] = r
 	return no
 
 func _converter_personagem(d: Dictionary) -> Personagem:

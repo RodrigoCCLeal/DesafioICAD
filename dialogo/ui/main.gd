@@ -9,6 +9,11 @@ extends Control
 @onready var campo_nome: LineEdit = %CampoNome
 @onready var botao_ok: Button = %BotaoOk
 @onready var botao_continuar: Button = %BotaoContinuar
+@onready var botao_historico: Button = %BotaoHistorico
+@onready var painel_historico: PanelContainer = %PainelHistorico
+@onready var historico_texto: RichTextLabel = %HistoricoTexto
+@onready var botao_fechar: Button = %BotaoFechar
+@onready var botao_reiniciar: Button = %BotaoReiniciar
 
 var runner := DialogueRunner.new()
 
@@ -20,6 +25,11 @@ func _ready() -> void:
 	botao_continuar.pressed.connect(runner.avancar)
 	botao_ok.pressed.connect(_enviar_nome)
 	campo_nome.text_submitted.connect(func(_texto): _enviar_nome())
+	botao_historico.pressed.connect(_abrir_historico)
+	botao_fechar.pressed.connect(painel_historico.hide)
+	botao_reiniciar.pressed.connect(_reiniciar)
+	painel_historico.hide()
+	botao_reiniciar.hide()
 	runner.iniciar(dialogo)
 
 func _on_fala(nome: String, cor: Color, texto: String) -> void:
@@ -42,7 +52,8 @@ func _on_opcoes(nome: String, cor: Color, texto: String, rotulos: Array[String])
 
 func _on_encerrado() -> void:
 	_esconder_controles()
-	texto_label.text = "(fim)"
+	texto_label.text = "Fim do teste."
+	botao_reiniciar.show()
 
 func _mostrar(nome: String, cor: Color, texto: String) -> void:
 	_esconder_controles()
@@ -51,6 +62,7 @@ func _mostrar(nome: String, cor: Color, texto: String) -> void:
 	texto_label.text = texto
 
 func _esconder_controles() -> void:
+	botao_reiniciar.hide()
 	botao_continuar.hide()
 	entrada_nome.hide()
 	for botao in opcoes.get_children():
@@ -62,3 +74,14 @@ func _enviar_nome() -> void:
 	if nome == "":
 		return
 	runner.responder_texto(nome)
+
+func _abrir_historico() -> void:
+	historico_texto.clear()
+	for linha in runner.historico:
+		var cor: Color = linha["cor"]
+		var texto: String = linha["texto"].replace("[", "[lb]")
+		historico_texto.append_text("[color=#%s][b]%s[/b][/color]: %s\n" % [cor.to_html(false), linha["nome"], texto])
+	painel_historico.show()
+
+func _reiniciar() -> void:
+	runner.reiniciar()

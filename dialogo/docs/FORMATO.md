@@ -8,7 +8,7 @@ Tipos de nós:
 	fala, (personagem, texto, proximo)
 	perguntaExtenso, (personagem, texto, variavel, proximo)
 	perguntaOpcoes, (personagem, texto, opcoes)
-	resultado (personagem, textos_por_classe, proximo)
+	resultado (personagem, resultados) - resultados: por classe, com texto e proximo
 	fim ()
 
 Cada opcao tem:

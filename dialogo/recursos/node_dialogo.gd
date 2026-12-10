@@ -8,4 +8,4 @@ enum Tipo{FALA, PERGUNTA_EXTENSO, PERGUNTA_OPCOES, RESULTADO, FIM}
 @export var variavel: String
 @export var proximo: String
 @export var opcoes: Array[DialogoOpcao]
-@export var textos_por_classe: Dictionary[String, String]
+@export var resultados: Dictionary[String, DialogoResultado]

@@ -5,7 +5,7 @@ const CAMPOS_OBRIGATORIOS := {
 	"fala": ["personagem", "texto", "proximo"],
 	"perguntaExtenso": ["personagem", "texto", "variavel", "proximo"],
 	"perguntaOpcoes": ["personagem", "texto", "opcoes"],
-	"resultado": ["personagem", "textos_por_classe", "proximo"],
+	"resultado": ["personagem", "resultados"],
 	"fim": [],
 }
 
@@ -61,6 +61,13 @@ static func _validar(dados) -> Array[String]:
 				erros.append("Lista de opcoes vazia em %s" %id_no)
 			for opcao in no["opcoes"]:
 				_checar_destino(nos, opcao["proximo"], id_no, erros)
+		if no.has("resultados"):
+			for classe in no["resultados"]:
+				var r = no["resultados"][classe]
+				if not (r.has("texto") and r.has("proximo")):
+					erros.append("Nó %s, resultado '%s': precisa de 'texto' e 'proximo'" % [id_no, classe])
+					continue
+				_checar_destino(nos, r["proximo"], "%s (resultado %s)" % [id_no, classe], erros)
 	return erros
 	
 static func _checar_destino(nos: Dictionary, destino, contexto:String, erros:Array[String])->void:

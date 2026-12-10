@@ -84,12 +84,11 @@
 		"resultado_final": {
 			"tipo": "resultado",
 			"personagem": "entrevistador_a",
-			"textos_por_classe": {
-				"runomante":"{player_name}, você será um Runomante.",
-				"omnibelico":"{player_name}, você será um Omni-Belico.",
-				"biobruxo":"{player_name}, você será um Biobruxo."
-					},
-			"proximo":"reiniciar"
+			"resultados": {
+				"runomante":  {"texto": "{player_name}, você será um Runomante.",  "proximo": "final_runomante_1"},
+				"omnibelico": {"texto": "{player_name}, você será um Omni-Belico.", "proximo": "final_omnibelico_1"},
+				"biobruxo":   {"texto": "{player_name}, você será um Biobruxo.",   "proximo": "final_biobruxo_1"}
+			}
 		},
 		"reiniciar": {
 			"tipo": "perguntaOpcoes",
