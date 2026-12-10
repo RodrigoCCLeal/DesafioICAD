@@ -1,6 +1,7 @@
 Estrutura geral do JSON
  - personagens: dicionario de id -> nome de exibição e cor
  - inicio: id do primeiro nó
+ - reinicio: id do nó que voltamos em caso de restart
  - nos: dicionario de id->nó
 
 Tipos de nós:
@@ -10,10 +11,13 @@ Tipos de nós:
 	resultado (personagem, textos_por_classe, proximo)
 	fim ()
 
-Cada pergunta tem:
+Cada opcao tem:
 	texto dos botoes
 	pontos que serao somados ao contador
 	proximo
+	condicao para a opcao aparecer
+	variavel e o valor que aquela opcao define
+	reiniciar
 
 IDs sempre como nomes legiveis, nunca numeros magicos
 Texto pode usar {player_name} para substituir pelo nome do jogador

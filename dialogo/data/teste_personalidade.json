@@ -5,6 +5,7 @@
 		"entrevistador_c": {"nome": "Baixinho Barbudo", "cor": "#1e5914"}
 	},
 	"inicio": "intro_fala",
+	"reinicio":"q1_pergunta"
 	"nos": {
 		"intro_fala": {
 			"tipo": "perguntaExtenso",
@@ -25,7 +26,7 @@
 			"texto": "Você preferiria viver o resto da sua vida numa fazenda ou na cidade grande?",
 			"opcoes": [
 				{"texto":"Cidade Grande", "pontos":{"runomante":2, "omnibelico":1}, "proximo":"q1_cidade"},
-				{"texto":"Fazenda", "pontos": {"biobruxo":2, "omnibelico":1}, "proximo":"q1_campo", "define":{"variavel":"origem", "valor":"campo"}}
+				{"texto":"Fazenda", "pontos": {"biobruxo":2, "omnibelico":1}, "proximo":"q1_campo", "define":{"origem":"campo"}}
 			]
 		},
 		"q1_cidade": {
@@ -96,6 +97,7 @@
 			"opcoes": [
 				{"texto":"Sim!", "pontos":{}, "proximo":"fim"},
 				{"texto":"Não, quero recomeçar", "pontos": {}, "proximo":"q1_pergunta", "reiniciar":true},
+				{"texto":"Não, quero recomeçar e trocar meu nome", "pontos": {}, "proximo":"intro_fala", "reiniciar":true},
 				{"condicao":{"variavel":"player_name","valor":"ICAD"}, "texto":"Essa opção só aparece se você tiver um nome bem específico...", "pontos":{},"proximo":"fim"}
 			]
 		},
