@@ -23,6 +23,8 @@ func _run() -> void:
 	var dialogo := Dialogo.new()
 	dialogo.inicio = dados["inicio"]
 	dialogo.reinicio = dados.get("reinicio", "")
+	for id_pergunta in dados.get("desempate", []):
+		dialogo.desempate.append(id_pergunta)
 	for id_personagem in dados["personagens"]:
 		dialogo.personagens[id_personagem] = _converter_personagem(dados["personagens"][id_personagem])
 

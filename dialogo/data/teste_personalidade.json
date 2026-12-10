@@ -5,7 +5,8 @@
 		"entrevistador_c": {"nome": "Baixinho Barbudo", "cor": "#1e5914"}
 	},
 	"inicio": "intro_fala",
-	"reinicio":"q1_pergunta",
+	"reinicio":"intro_fala",
+	"desempate":["q2_cont"],
 	"nos": {
 		"intro_fala": {
 			"tipo": "perguntaExtenso",

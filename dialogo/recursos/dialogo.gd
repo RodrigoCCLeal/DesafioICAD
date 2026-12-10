@@ -5,3 +5,4 @@ extends Resource
 @export var inicio: String
 @export var reinicio: String
 @export var nos: Array[DialogoNode]
+@export var desempate: Array[String]
