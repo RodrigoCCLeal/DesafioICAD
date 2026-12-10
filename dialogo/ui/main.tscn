@@ -14,42 +14,62 @@ script = ExtResource("1_jciai")
 dialogo = ExtResource("2_o5hui")
 
 [node name="Fundo" type="ColorRect" parent="." unique_id=218433688]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0.09803922, 0.15686275, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.009162664, 0.0017289935, 0.023409778, 1)
 
 [node name="CaixaDialogo" type="PanelContainer" parent="." unique_id=1805876743]
 custom_minimum_size = Vector2(0, 220)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -124.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CaixaDialogo" unique_id=1320868552]
 layout_mode = 2
 
 [node name="NomeLabel" type="Label" parent="CaixaDialogo/VBoxContainer" unique_id=783845811]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="TextoLabel" type="Label" parent="CaixaDialogo/VBoxContainer" unique_id=1185159274]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
 autowrap_mode = 3
 
 [node name="Opcoes" type="VBoxContainer" parent="CaixaDialogo/VBoxContainer" unique_id=1448501153]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="EntradaNome" type="HBoxContainer" parent="CaixaDialogo/VBoxContainer" unique_id=1290167976]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="CampoNome" type="LineEdit" parent="CaixaDialogo/VBoxContainer/EntradaNome" unique_id=156010466]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="BotaoOk" type="Button" parent="CaixaDialogo/VBoxContainer/EntradaNome" unique_id=1007888846]
+unique_name_in_owner = true
 layout_mode = 2
 text = "OK"
 
 [node name="BotaoContinuar" type="Button" parent="CaixaDialogo/VBoxContainer" unique_id=281776658]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Continuar"
+
+[node name="BotaoReiniciar" type="Button" parent="CaixaDialogo" unique_id=1337221200]
+visible = false
+layout_mode = 2
+text = "Jogar Novamente?"
